@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>🍳 今日爱心菜谱</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #fbc2c2 0%, #f8e3b0 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 30px 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #b45f3b;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 1rem;
+            color: #9b6b4b;
+            margin-bottom: 30px;
+            font-style: italic;
+            border-bottom: 2px dashed #e5b99b;
+            padding-bottom: 15px;
+        }
+        
+        .button-area {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .love-btn {
+            background: linear-gradient(145deg, #ff9a9e, #fad0c4);
+            border: none;
+            padding: 16px 40px;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #4a2c1a;
+            box-shadow: 0 8px 15px rgba(255, 120, 120, 0.3);
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid white;
+            letter-spacing: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .love-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 20px rgba(255, 100, 100, 0.4);
+        }
+        
+        .love-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .meal-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 32px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 8px solid #ffb6b6;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        
+        .meal-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .meal-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ffe0d4;
+            padding-bottom: 10px;
+        }
+        
+        .meal-icon {
+            font-size: 2rem;
+            background: #ffdab9;
+            width: 50px;
+            height: 50px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .meal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #7b3f00;
+        }
+        
+        .meal-cat {
+            background: #ffc1a1;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #4d2e1b;
+            font-weight: bold;
+            margin-left: auto;
+        }
+        
+        .ingredients {
+            background: #f9f3e9;
+            padding: 15px;
+            border-radius: 24px;
+            margin: 15px 0;
+        }
+        
+        .ingredients h3, .method h3 {
+            font-size: 1.1rem;
+            color: #b45f3b;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ingredients p, .method p {
+            color: #4a3b2f;
+            line-height: 1.6;
+            font-size: 1rem;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+        
+        .method {
+            background: #fff9f2;
+            padding: 15px;
+            border-radius: 24px;
+            border: 1px dashed #ffcfb0;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #a0816b;
+            font-size: 0.9rem;
+        }
+        
+        .footer span {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+        }
+        
+        /* 手机适配 */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .meal-title {
+                font-size: 1.2rem;
+            }
+            .love-btn {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>❤️ 今日爱心菜谱 ❤️</h1>
+        <div class="subtitle">✨ 专属于你的随机美味 ✨</div>
+        
+        <div class="button-area">
+            <button class="love-btn" onclick="generateMeal()">
+                <span>🍲</span> 随机生成今日菜单 <span>🍰</span>
+            </button>
+        </div>
+        
+        <div id="meal-container">
+            <!-- 这里会动态显示菜谱 -->
+            <div style="text-align: center; color: #b38b6d; padding: 40px 0;">
+                点击上方按钮，为你随机搭配今日美食 🥢
+            </div>
+        </div>
+        
+        <div class="footer">
+            <span>❤️</span> 每天都要好好吃饭呀 <span>❤️</span>
+        </div>
+    </div>
+
+    <script>
+        // ================= 菜单数据 =================
+        const menu = {
+            "主食": [
+                {"name": "皮蛋瘦肉粥", "ingredients": "大米、糯米（4:1）、皮蛋2个、瘦肉50g、姜丝、香油。", "method": "1. 处理：米洗净加少许油腌制；肉切丝用盐、淀粉抓匀；姜去皮切丝。\n2. 熬煮：水开后下米，大火煮开转小火慢熬至米开花。\n3. 完成：先下姜丝和一半皮蛋煮10分钟，再下肉丝和剩余皮蛋煮5分钟。最后加盐、白胡椒粉调味，关火淋香油。"},
+                {"name": "番茄芝士肥牛烩饭", "ingredients": "肥牛250g、番茄2个、洋葱半个、芝士碎、米饭。", "method": "1. 备菜：番茄去皮切丁；肥牛焯水去浮沫捞出。\n2. 爆香：洋葱炒香，倒入番茄炒出浓汁。\n3. 合炒：加入肥牛、米饭和料汁（2勺生抽+1勺蚝油+1勺番茄酱+半碗水），翻炒均匀。\n4. 点睛：撒上厚厚的芝士碎，盖盖小火焖至融化，拌匀即可。"},
+                {"name": "芝士肥牛饭", "ingredients": "肥牛250g、洋葱丁、米饭1碗、鸡蛋1个、芝士片、马苏里拉芝士。", "method": "1. 炒底：用黄油炒香洋葱和肥牛。\n2. 混合：倒入米饭，淋入蛋液快速炒散。\n3. 加芝士：炒好后铺上芝士片和芝士碎，盖盖焖至融化。\n4. 出锅：撒上海苔芝麻碎增香。"},
+                {"name": "可乐鸡腿饭", "ingredients": "鸡腿5只、可乐200ml、生抽、料酒、姜片。", "method": "1. 处理：鸡腿去骨划几刀，用料酒、姜片腌20分钟。\n2. 煎制：皮朝下煎至金黄，翻面煎香。\n3. 焖煮：倒少许酱油，再倒入可乐没过鸡腿，烧开转小火煮10-15分钟。\n4. 收汁：大火收浓汤汁，切块淋在饭上。"},
+                {"name": "照烧鸡腿饭", "ingredients": "去骨鸡腿1只、浓口酱油、味淋、清酒、蜂蜜、水（3:2:1:1:3）。", "method": "1. 腌肉：鸡腿肉厚处划断筋膜，撒少许盐腌制。\n2. 煎肉：鸡皮朝下入锅（不用油），煎至金黄酥脆后翻面煎熟。\n3. 照烧：倒入调好的照烧汁，小火煮至浓稠，让鸡腿裹满酱汁。\n4. 装盘：切块浇汁，撒芝麻和海苔碎。"},
+                {"name": "奶油蘑菇意面", "ingredients": "意面、白蘑菇、各类菌菇、黄油、牛奶、淡奶油、黑胡椒、帕玛森干酪。", "method": "1. 做酱：用黄油炒香所有蘑菇，倒入牛奶和淡奶油煮开。\n2. 打蓉：连汤带料打碎，加盐和黑胡椒调味。\n3. 煮面：意面煮熟。\n4. 组合：另用黄油炒香白蘑菇，倒入酱汁和意面拌匀加热。装盘后刨上帕玛森干酪。"},
+                {"name": "金枪鱼拌饭", "ingredients": "热米饭1碗、金枪鱼罐头、肉松、海苔碎、生菜碎、煎蛋1个、沙拉酱。", "method": "1. 拌金枪鱼：金枪鱼沥去油，加一大勺沙拉酱拌匀捣碎。\n2. 铺料：碗中盛米饭，铺上金枪鱼、肉松、海苔碎、生菜碎。\n3. 完成：放上溏心煎蛋，淋橄榄油，撒白芝麻。拌匀开吃。"}
+            ],
+            "煎": [
+                {"name": "公瑾爆蛋", "ingredients": "鸡蛋3-4个、大蒜几瓣、料汁（2勺生抽、1勺老抽、1勺白醋、1勺番茄酱、3勺白糖、2勺清水）", "method": "1. 备菜：大蒜切蒜片；料汁调匀。\n2. 煎蛋：中火热油，打入鸡蛋煎约1分钟至边缘焦黄。\n3. 爆香：放入蒜片再煎30秒。\n4. 收汁：倒入料汁，大火煮30秒收浓，鸡蛋裹满酱汁出锅。"},
+                {"name": "蟹柳滑蛋", "ingredients": "鸡蛋3个、蟹柳4-5根、蚝油½勺、盐、黑胡椒、清水2勺", "method": "1. 蟹柳手撕成条。\n2. 蛋液加盐、蚝油、清水搅匀。\n3. 热锅凉油，倒入蛋液轻推至半凝固盛出。\n4. 同一锅炒蟹柳20秒，倒回蛋液快速翻拌，撒黑胡椒出锅。"},
+                {"name": "肥牛爆蛋", "ingredients": "肥牛卷200g、鸡蛋3个、洋葱¼颗、料汁（2勺生抽、半勺老抽、1勺蚝油、1勺糖、半勺黑胡椒粉、6勺清水）", "method": "1. 洋葱切丝；肥牛焯水；料汁调匀。\n2. 炒洋葱至断生铺平。\n3. 铺肥牛，淋一半料汁，盖盖煮3分钟。\n4. 淋蛋液，待凝固后关火，淋剩余料汁，撒葱花小米辣。"}
+            ],
+            "炒": [
+                {"name": "可乐鸡翅", "ingredients": "鸡中翅500g、可乐250ml、生抽、老抽、姜片、料酒", "method": "1. 鸡翅划刀，不放油煎至两面金黄。\n2. 加姜片、料酒、生抽、老抽炒匀。\n3. 倒入可乐，大火烧开转中火收汁。\n4. 汤汁浓稠挂壁出锅。"},
+                {"name": "糖醋排骨", "ingredients": "猪小排500g、冰糖、香醋、生抽、料酒、姜片、熟芝麻", "method": "1. 排骨冷水下锅焯水。\n2. 冰糖炒至琥珀色，下排骨上色。\n3. 加料酒、生抽、开水没过排骨，小火焖40分钟。\n4. 加香醋，大火收汁撒芝麻。"},
+                {"name": "糖醋里脊", "ingredients": "猪里脊300g、盐、料酒、蛋清、土豆淀粉、番茄酱、白糖、白醋", "method": "1. 里脊切条腌制。\n2. 淀粉调糊裹肉。\n3. 六成油温炸至微黄，复炸30秒。\n4. 番茄酱、糖、白醋、水调汁炒浓，倒入里脊翻炒出锅。"}
+            ],
+            "炖": [
+                {"name": "红烧肉", "ingredients": "五花肉500g、冰糖、姜片、葱、生抽、老抽、料酒", "method": "五花肉切块焯水，温水洗净。小火炒糖色，下肉上色，加料加水炖1小时收汁。"},
+                {"name": "苹果炖猪排", "ingredients": "梅花肉300g、苹果1个、洋葱半个、黄油20g、高汤、黑胡椒、肉桂粉", "method": "1. 肉切厚片煎至金黄取出。\n2. 黄油炒软洋葱，加苹果块稍炒。\n3. 肉回锅，加高汤、黑胡椒、肉桂粉，盖盖小火炖15分钟。\n4. 开盖收汁。"},
+                {"name": "火锅鸡", "ingredients": "鸡半只、火锅底料1/3包、土豆、洋葱、葱姜蒜、生抽、料酒、宽粉", "method": "1. 鸡块焯水。\n2. 炒香葱姜蒜和火锅底料，下鸡块炒匀，加水没过食材。\n3. 加土豆炖30分钟，放宽粉再炖10分钟出锅。"},
+                {"name": "番茄炖牛腩", "ingredients": "牛腩500g、番茄3个、洋葱半个、姜、番茄酱、盐、糖", "method": "1. 牛腩焯水。\n2. 番茄炒软出汁，下牛腩、洋葱、姜片翻炒，加番茄酱调味。\n3. 加水没过食材，小火炖1.5小时。"}
+            ],
+            "炸": [
+                {"name": "奶酱脆皮炸鸡", "ingredients": "鸡全腿2个、牛奶、芝士碎、小葱、鸡蛋、面粉、淀粉、盐、黑胡椒、咖喱粉", "method": "1. 鸡腿切块腌制2小时。\n2. 加鸡蛋、面粉、淀粉抓匀裹干粉。\n3. 180℃炸至金黄。\n4. 芝士加牛奶熬成酱，葱花热油爆香。\n5. 炸鸡淋奶酪酱和葱油酱。"},
+                {"name": "炸金针菇", "ingredients": "金针菇1把、鸡蛋1个、面粉、玉米淀粉、盐、椒盐粉", "method": "1. 金针菇撕小簇吸干水分。\n2. 粉、蛋、水调糊。\n3. 金针菇挂糊。\n4. 七成油温炸至金黄，撒椒盐粉。"},
+                {"name": "小酥肉", "ingredients": "猪前腿瘦肉400g、鸡蛋3个、红薯淀粉、花椒、盐、胡椒粉", "method": "1. 花椒炒香捣粉。\n2. 肉切条腌制。\n3. 淀粉加鸡蛋调糊。\n4. 肉裹糊，六成油温炸至金黄捞出，复炸30秒。"}
+            ],
+            "蒸": [
+                {"name": "蒸排骨", "ingredients": "猪前排400g、大蒜2个、阳江豆豉、盐、糖、淀粉、花生油", "method": "1. 排骨斩块，加淀粉盐揉搓冲洗至血水排净。\n2. 蒜蓉酱与豆豉、糖、淀粉、油抓匀腌制20分钟。\n3. 盘底铺菜，排骨平铺，水开大火蒸15-20分钟。"},
+                {"name": "白切鸡", "ingredients": "嫩三黄鸡1只、姜片、葱、黄酒、冰水", "method": "1. 水开拎鸡浸烫10秒重复3次。\n2. 入冰水3分钟。\n3. 锅中水加姜葱黄酒烧开，放鸡最小火浸煮20-25分钟。\n4. 入冰水20分钟凉透，斩件。"}
+            ],
+            "汤": [
+                {"name": "鱼羊鲜", "ingredients": "羊肉500g、鲫鱼1-2条、姜片、葱结、料酒、白胡椒粉、盐、枸杞", "method": "1. 羊肉浸泡焯水。\n2. 鱼煎至金黄。\n3. 羊肉加开水炖1.5小时，放入鱼再炖20分钟。\n4. 加盐、白胡椒粉调味，撒枸杞。"},
+                {"name": "枸杞鸡汤", "ingredients": "老母鸡或鸡腿半只、枸杞15g、姜片、葱结、料酒、盐", "method": "1. 鸡肉焯水。\n2. 鸡肉加姜葱、开水炖1.5小时。\n3. 出锅前10分钟加枸杞，盐调味。"}
+            ],
+            "甜品": [
+                {"name": "厚蛋烧", "ingredients": "鸡蛋3个、牛奶45g、白糖15g、盐少许、油", "method": "1. 鸡蛋加牛奶、糖、盐搅匀。\n2. 小火热锅刷油，倒1/4蛋液搅至半凝固推至锅边。\n3. 重复3-4次，四面定型切块。"},
+                {"name": "蓝莓山药", "ingredients": "铁棍山药500g、蓝莓酱1大勺、牛奶15ml、蜂蜜1勺、盐少许", "method": "1. 山药去皮蒸20分钟压泥，加盐牛奶顺滑。\n2. 蓝莓酱加蜂蜜调匀。\n3. 山药泥堆成小山，淋蓝莓酱冷藏口感更佳。"}
+            ]
+        };
+
+        // ================= 随机选择函数 =================
+        function randomMeal() {
+            // 随机选主食
+            const 主食 = menu["主食"][Math.floor(Math.random() * menu["主食"].length)];
+            
+            // 随机选甜品
+            const 甜品 = menu["甜品"][Math.floor(Math.random() * menu["甜品"].length)];
+            
+            // 从其他分类中随机选一个
+            const otherCategories = Object.keys(menu).filter(cat => cat !== "主食" && cat !== "甜品");
+            const chosenCategory = otherCategories[Math.floor(Math.random() * otherCategories.length)];
+            const otherDish = menu[chosenCategory][Math.floor(Math.random() * menu[chosenCategory].length)];
+            
+            return { 主食, 甜品, chosenCategory, otherDish };
+        }
+
+        // ================= 显示菜谱 =================
+        function generateMeal() {
+            const { 主食, 甜品, chosenCategory, otherDish } = randomMeal();
+            
+            const container = document.getElementById('meal-container');
+            
+            container.innerHTML = `
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <div class="meal-icon">🍚</div>
+                        <div class="meal-title">${主食.name}</div>
+                        <div class="meal-cat">主食</div>
+                    </div>
+                    <div class="ingredients">
+                        <h3>🥗 食材</h3>
+                        <p>${主食.ingredients}</p>
+                    </div>
+                    <div class="method">
+                        <h3>👩‍🍳 做法</h3>
+                        <p>${主食.method}</p>
+                    </div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <div class="meal-icon">🍰</div>
+                        <div class="meal-title">${甜品.name}</div>
+                        <div class="meal-cat">甜品</div>
+                    </div>
+                    <div class="ingredients">
+                        <h3>🥗 食材</h3>
+                        <p>${甜品.ingredients}</p>
+                    </div>
+                    <div class="method">
+                        <h3>👩‍🍳 做法</h3>
+                        <p>${甜品.method}</p>
+                    </div>
+                </div>
+                
+                <div class="meal-card">
+                    <div class="meal-header">
+                        <div class="meal-icon">🍲</div>
+                        <div class="meal-title">${otherDish.name}</div>
+                        <div class="meal-cat">${chosenCategory}</div>
+                    </div>
+                    <div class="ingredients">
+                        <h3>🥗 食材</h3>
+                        <p>${otherDish.ingredients}</p>
+                    </div>
+                    <div class="method">
+                        <h3>👩‍🍳 做法</h3>
+                        <p>${otherDish.method}</p>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
